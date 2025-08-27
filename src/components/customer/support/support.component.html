@@ -1,0 +1,15 @@
+<div class="card">
+  <h2>Support / Help Desk</h2>
+  <p>If urgent, email us at <a [href]="'mailto:'+supportEmail">{{supportEmail}}</a></p>
+  <form (ngSubmit)="submit()" class="form">
+    <input placeholder="Subject" [(ngModel)]="form.subject" name="subject" required />
+    <textarea placeholder="Describe your issue" [(ngModel)]="form.message" name="message" rows="4" required></textarea>
+    <button type="submit">Create Ticket</button>
+  </form>
+  <h3>Your Tickets</h3>
+  <ul>
+    <li *ngFor="let t of (tickets$ | async)">
+      <strong>#{{t.id}}</strong> {{t.subject}} — <em>{{t.status}}</em> <span class="date">{{t.createdAt | date:'short'}}</span>
+    </li>
+  </ul>
+</div>

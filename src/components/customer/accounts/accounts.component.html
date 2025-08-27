@@ -1,0 +1,39 @@
+<div class="page">
+  <div class="page-header">
+    <h1>My Accounts</h1>
+    <p>Here are your active accounts.</p>
+  </div>
+
+  <div *ngIf="loading" class="info">Loading accounts...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div class="accounts" *ngIf="!loading && !error">
+    <div *ngFor="let acc of accounts" class="card">
+      <div class="row between">
+        <h3>{{ acc.accountType }} Account</h3>
+        <span class="muted">{{ acc.accountNumber }}</span>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="label">Account Holder</div>
+          <div>{{ acc.customerName || 'Customer Name (placeholder)' }}</div>
+        </div>
+        <div>
+          <div class="label">Available Balance</div>
+          <div class="amount">{{ acc.balance | currency:'INR':'symbol':'1.2-2' }}</div>
+        </div>
+        <div>
+          <div class="label">IFSC Code</div>
+          <div>{{ acc.ifsc || 'SBIN000000 (placeholder)' }}</div>
+        </div>
+        <div>
+          <div class="label">Branch</div>
+          <div>{{ acc.branch || 'Main Branch (placeholder)' }}</div>
+        </div>
+      </div>
+      <div class="status" [class]="'status-' + (acc.status || 'ACTIVE').toLowerCase()">
+        {{ acc.status }}
+      </div>
+    </div>
+  </div>
+</div>

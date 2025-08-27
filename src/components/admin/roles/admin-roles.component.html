@@ -1,0 +1,59 @@
+<div class="roles-page">
+  <h2>Role Management</h2>
+
+  <!-- Add New Role -->
+  <div class="add-role-form">
+    <input [(ngModel)]="newRole.name" placeholder="Role name" />
+    <input [(ngModel)]="newRole.description" placeholder="Description" />
+    <button (click)="addRole()">Add Role</button>
+  </div>
+
+  <!-- Roles Table -->
+  <table class="roles-table" *ngIf="roles.length > 0; else noRoles">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Role</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let role of roles">
+        <td>{{ role.id }}</td>
+
+        <!-- Role Name -->
+        <td *ngIf="!editingRole || editingRole.id !== role.id">
+          {{ role.name }}
+        </td>
+        <td *ngIf="editingRole && editingRole.id === role.id">
+          <input [(ngModel)]="editingRole.name" />
+        </td>
+
+        <!-- Role Description -->
+        <td *ngIf="!editingRole || editingRole.id !== role.id">
+          {{ role.description }}
+        </td>
+        <td *ngIf="editingRole && editingRole.id === role.id">
+          <input [(ngModel)]="editingRole.description" />
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <ng-container *ngIf="!editingRole || editingRole.id !== role.id">
+            <button (click)="editRole(role)">Edit</button>&nbsp;
+            <button (click)="deleteRole(role.id)">Delete</button>
+          </ng-container>
+          <ng-container *ngIf="editingRole && editingRole.id === role.id">
+            <button (click)="updateRole()">Save</button>
+            <button (click)="cancelEdit()">Cancel</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noRoles>
+    <p class="empty">No roles available.</p>
+  </ng-template>
+</div>

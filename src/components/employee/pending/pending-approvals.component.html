@@ -1,0 +1,47 @@
+<div class="pending-approvals">
+  <h2>Pending Approvals</h2>
+
+  <table class="approvals-table" *ngIf="approvals.length > 0; else empty">
+    <thead>
+      <tr>
+        <th>Transaction ID</th>
+        <th>Account No</th>
+        <th>Customer</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tx of approvals">
+        <td>{{ tx.id }}</td>
+        <td>{{ tx.accountNo }}</td>
+        <td>{{ tx.customerName }}</td>
+        <td>{{ tx.type }}</td>
+        <td>₹{{ tx.amount }}</td>
+        <td>
+          <span 
+            class="status" 
+            [ngClass]="{
+              'pending': tx.status === 'PENDING',
+              'approved': tx.status === 'APPROVED',
+              'rejected': tx.status === 'REJECTED'
+            }">
+            {{ tx.status }}
+          </span>
+        </td>
+        <td>
+          <div class="action-buttons" *ngIf="tx.status === 'PENDING'">
+            <button class="btn-approve" (click)="approve(tx)">Approve</button>
+            <button class="btn-reject" (click)="reject(tx)">Reject</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #empty>
+    <p class="empty">No pending approvals found.</p>
+  </ng-template>
+</div>

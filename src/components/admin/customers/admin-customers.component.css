@@ -1,0 +1,39 @@
+.roles-page {
+  padding: 20px;
+}
+
+.add-role-form {
+  margin-bottom: 20px;
+}
+
+.add-role-form input {
+  margin-right: 10px;
+  padding: 5px;
+}
+
+.roles-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.roles-table th,
+.roles-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.roles-table th {
+  background-color: #f4f4f4;
+}
+
+button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.empty {
+  color: gray;
+  font-style: italic;
+}

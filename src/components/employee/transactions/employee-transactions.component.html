@@ -1,0 +1,32 @@
+<div class="employee-transactions">
+  <h2>Transaction History</h2>
+
+  <table class="transactions-table">
+    <thead>
+      <tr>
+        <th>Transaction ID</th>
+        <th>Account No</th>
+        <th>Customer Name</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tx of transactions">
+        <td>{{ tx.id }}</td>
+        <td>{{ tx.accountNo }}</td>
+        <td>{{ tx.customerName }}</td>
+        <td>{{ tx.type }}</td>
+        <td>
+          <span [ngClass]="{'credit': tx.type === 'DEPOSIT', 'debit': tx.type === 'WITHDRAWAL'}">
+            ₹{{ tx.amount }}
+          </span>
+        </td>
+        <td>
+          <span class="status" [ngClass]="tx.status.toLowerCase()">{{ tx.status }}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

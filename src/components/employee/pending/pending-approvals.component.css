@@ -1,0 +1,135 @@
+.pending-approvals {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.pending-approvals h2 {
+  margin-bottom: 20px;
+  color: #1e293b;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-left: 6px solid #3b82f6;
+  padding-left: 12px;
+}
+
+/* === Table Wrapper === */
+.approvals-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  margin-top: 15px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.approvals-table th,
+.approvals-table td {
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.approvals-table th {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.approvals-table td {
+  border-bottom: 1px solid #f1f5f9;
+  color: #374151;
+}
+
+.approvals-table tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+.approvals-table tr:hover td {
+  background: #eef6ff;
+}
+
+/* === Status Badges === */
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status.pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status.approved {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.status.rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* === Action Buttons (inline look) === */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-approve,
+.btn-reject {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-approve {
+  background: #10b981;
+  color: white;
+}
+.btn-approve:hover {
+  background: #059669;
+  transform: scale(1.05);
+}
+
+.btn-reject {
+  background: #ef4444;
+  color: white;
+}
+.btn-reject:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+/* === Empty State === */
+.empty {
+  text-align: center;
+  margin: 25px 0;
+  font-style: italic;
+  color: #6b7280;
+  font-size: 1rem;
+}
+.status.approved {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.status.rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}

@@ -1,0 +1,160 @@
+/* Amount styling */
+.credit {
+  color: #059669; /* green for deposits/credits */
+  font-weight: 600;
+}
+
+.debit {
+  color: #dc2626; /* red for withdrawals/debits */
+  font-weight: 600;
+}
+
+
+
+.employee-transactions {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.employee-transactions h2 {
+  margin-bottom: 20px;
+  color: #1e293b;
+  font-size: 1.8rem;
+  font-weight: 600;
+  border-left: 6px solid #3b82f6;
+  padding-left: 12px;
+}
+
+/* === Filters === */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.filters input,
+.filters select {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.reset-btn {
+  display: flex;
+  align-items: flex-end;
+}
+
+.reset-btn button {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.reset-btn button:hover {
+  background: #2563eb;
+}
+
+/* === Transactions Table === */
+.transactions-table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  margin-top: 15px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.transactions-table th,
+.transactions-table td {
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.transactions-table th {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.transactions-table td {
+  border-bottom: 1px solid #f1f5f9;
+  color: #374151;
+}
+
+.transactions-table tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+.transactions-table tr:hover td {
+  background: #eef6ff;
+}
+
+/* === Status Badges === */
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status.pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status.completed {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.status.failed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* === Empty State === */
+.empty {
+  text-align: center;
+  margin: 25px 0;
+  font-style: italic;
+  color: #6b7280;
+  font-size: 1rem;
+}

@@ -1,0 +1,28 @@
+<div class="card">
+  <h2>Beneficiaries / Payees</h2>
+  <form (ngSubmit)="save()" class="form">
+    <input placeholder="Nickname" [(ngModel)]="form.nickname" name="nickname" required />
+    <input placeholder="Account Number" [(ngModel)]="form.accountNumber" name="accountNumber" required />
+    <input placeholder="IFSC" [(ngModel)]="form.ifsc" name="ifsc" required />
+    <input placeholder="Bank Name" [(ngModel)]="form.bankName" name="bankName" />
+    <input placeholder="Branch" [(ngModel)]="form.branch" name="branch" />
+    <button type="submit">{{ editingId ? 'Update' : 'Add' }}</button>
+    <button type="button" class="secondary" (click)="cancel()" *ngIf="editingId">Cancel</button>
+  </form>
+  <table *ngIf="list.length">
+    <thead><tr><th>Nickname</th><th>Account</th><th>IFSC</th><th>Bank</th><th>Branch</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let b of list">
+        <td>{{b.nickname}}</td>
+        <td>{{b.accountNumber}}</td>
+        <td>{{b.ifsc}}</td>
+        <td>{{b.bankName || '-'}}</td>
+        <td>{{b.branch || '-'}}</td>
+        <td>
+          <button (click)="edit(b)">Edit</button>
+          <button class="danger" (click)="remove(b.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

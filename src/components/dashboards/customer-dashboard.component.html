@@ -1,0 +1,87 @@
+
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h1>Welcome back, {{ currentUserName }}!</h1>
+        <p>Here's your account overview</p>
+      </div>
+
+      <div class="account-summary">
+        <h2>Account Summary</h2>
+        <div class="accounts-grid" *ngIf="accounts.length > 0; else noAccounts">
+          <div class="account-card" *ngFor="let account of accounts">
+            <div class="account-header">
+              <h3>{{ account.accountType }} Account</h3>
+              <span class="account-number">{{ account.accountNumber }}</span>
+            </div>
+            <div class="account-balance">
+              <span class="balance-label">Available Balance</span>
+              <span class="balance-amount">{{ account.balance | currency:'INR':'symbol':'1.2-2' }}</span>
+            </div>
+            <div class="account-status" [class]="'status-' + account.status.toLowerCase()">
+              {{ account.status }}
+            </div>
+          </div>
+        </div>
+        
+        <ng-template #noAccounts>
+          <p class="no-data">No accounts found. Please contact customer service.</p>
+        </ng-template>
+      </div>
+
+      <div class="recent-transactions">
+        <div class="section-header">
+          <h2>Recent Transactions</h2>
+          <a routerLink="/customer/transactions" class="view-all-link">View All →</a>
+        </div>
+        
+        <div class="transactions-list" *ngIf="recentTransactions.length > 0; else noTransactions">
+          <div class="transaction-item" *ngFor="let transaction of recentTransactions">
+            <div class="transaction-icon" [class]="'icon-' + transaction.type.toLowerCase()">
+              <span *ngIf="transaction.type === 'DEPOSIT'">💰</span>
+              <span *ngIf="transaction.type === 'WITHDRAWAL'">💸</span>
+              <span *ngIf="transaction.type === 'TRANSFER'">🔄</span>
+            </div>
+            <div class="transaction-details">
+              <h4>{{ getTransactionDescription(transaction) }}</h4>
+              <span class="transaction-date">{{ transaction.createdAt | date:'short' }}</span>
+            </div>
+            <div class="transaction-amount" [class]="transaction.type.toLowerCase()">
+              <span *ngIf="transaction.type === 'DEPOSIT'">+{{ transaction.amount | currency:'INR':'symbol':'1.2-2' }}</span>
+              <span *ngIf="transaction.type === 'WITHDRAWAL'">-{{ transaction.amount | currency:'INR':'symbol':'1.2-2' }}</span>
+              <span *ngIf="transaction.type === 'TRANSFER'">{{ transaction.amount | currency:'INR':'symbol':'1.2-2' }}</span>
+            </div>
+            <div class="transaction-status" [class]="'status-' + transaction.status.toLowerCase()">
+              {{ transaction.status }}
+            </div>
+          </div>
+        </div>
+        
+        <ng-template #noTransactions>
+          <p class="no-data">No recent transactions.</p>
+        </ng-template>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+          <a routerLink="/customer/accounts" class="action-btn">
+            <span class="action-icon">🏦</span>
+            View All Accounts
+          </a>
+          <a routerLink="/customer/transfer" class="action-btn">
+            <span class="action-icon">💸</span>
+            Transfer Money
+          </a>
+          <a routerLink="/customer/transactions" class="action-btn">
+            <span class="action-icon">📊</span>
+            Transaction History
+          </a>
+          <a href="mailto:support@securebank.com" class="action-btn">
+            <span class="action-icon">📞</span>
+            Contact Support
+          </a>
+        </div>
+      </div>
+    </div>
+  
+

@@ -1,0 +1,69 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Employee Dashboard</h1>
+    <p>Manage customers, accounts, and transactions efficiently</p>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <div class="action-grid">
+      <!-- Customers -->
+      <a routerLink="/employee/customers" class="action-card">
+        <div class="action-icon">👥</div>
+        <h3>Customers</h3>
+        <p>Manage customer profiles and verify KYC</p>
+        <button class="go-btn">Go to Customers</button>
+      </a>
+
+      <!-- Accounts -->
+      <a routerLink="/employee/accounts" class="action-card">
+        <div class="action-icon">🏦</div>
+        <h3>Accounts</h3>
+        <p>Create, update, and review customer accounts</p>
+        <button class="go-btn">Go to Accounts</button>
+      </a>
+
+      <!-- Pending Approvals -->
+      <a routerLink="/employee/pending" class="action-card">
+        <div class="action-icon">✅</div>
+        <h3>Pending Approvals</h3>
+        <p>Approve or reject pending transactions</p>
+        <button class="go-btn">Review Approvals</button>
+      </a>
+
+      <!-- History -->
+      <a routerLink="/employee/transactions" class="action-card">
+        <div class="action-icon">📊</div>
+        <h3>Transaction History</h3>
+        <p>View deposits, withdrawals, and transfers</p>
+        <button class="go-btn">View History</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- Today's Tasks (Dynamic with placeholders) -->
+  <div class="recent-activity">
+    <h2>Today's Tasks</h2>
+    <div class="task-list" *ngIf="tasks.length > 0; else noTasks">
+      <div class="task-item" *ngFor="let task of tasks">
+        <div class="task-icon">{{ task.icon }}</div>
+        <div class="task-content">
+          <h4>{{ task.title }}</h4>
+          <p *ngIf="task.description">{{ task.description }}</p>
+        </div>
+        <div class="task-status"
+             [ngClass]="{
+               'pending': task.status === 'pending',
+               'in-progress': task.status === 'in-progress',
+               'completed': task.status === 'completed'
+             }">
+          {{ task.status | titlecase }}
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noTasks>
+      <p class="empty">No tasks for today 🎉</p>
+    </ng-template>
+  </div>
+</div>

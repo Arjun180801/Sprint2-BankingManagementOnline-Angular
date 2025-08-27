@@ -1,0 +1,39 @@
+<div class="employee-accounts">
+  <h2>Account Management</h2>
+  <button (click)="toggleCreateForm()">+ Create Account</button>
+
+  <!-- Create Account Form -->
+  <div *ngIf="showCreateForm" class="create-form">
+    <h3>New Account</h3>
+    <label>
+      Customer Name:
+      <input [(ngModel)]="newAccount.customerName" placeholder="Enter customer name" />
+    </label>
+    <label>
+      Initial Balance:
+      <input type="number" [(ngModel)]="newAccount.balance" placeholder="Enter initial balance" />
+    </label>
+    <div class="form-actions">
+      <button (click)="createAccount()">Save</button>
+      <button (click)="cancelCreate()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Accounts Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Account ID</th>
+        <th>Customer</th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let acc of accounts">
+        <td>{{ acc.id }}</td>
+        <td>{{ acc.customerName }}</td>
+        <td>₹{{ acc.balance }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

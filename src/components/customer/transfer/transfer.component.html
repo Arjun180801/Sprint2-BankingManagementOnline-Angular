@@ -1,0 +1,36 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Transfer Money</h1>
+    <p>Send money between accounts. Limits apply (₹50,000 per transaction).</p>
+  </div>
+
+  <form class="form" (ngSubmit)="submit()" #f="ngForm">
+    <div class="field">
+      <label>From Account</label>
+      <input type="text" name="fromAccount" [(ngModel)]="model.fromAccount" placeholder="e.g. ACC-001-001" required />
+    </div>
+
+    <div class="field">
+      <label>To Account</label>
+      <input type="text" name="toAccount" [(ngModel)]="model.toAccount" placeholder="e.g. ACC-002-001" required />
+    </div>
+
+    <div class="field">
+      <label>Amount (₹)</label>
+      <input type="number" name="amount" [(ngModel)]="model.amount" min="1" step="0.01" required />
+    </div>
+
+    <div class="field">
+      <label>Description (optional)</label>
+      <input type="text" name="description" [(ngModel)]="model.description" placeholder="e.g. Rent for August" />
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn" [disabled]="submitting">Transfer</button>
+      <a class="link" routerLink="/customer/transactions">View Transaction History</a>
+    </div>
+
+    <div *ngIf="message" class="success">{{ message }}</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+  </form>
+</div>

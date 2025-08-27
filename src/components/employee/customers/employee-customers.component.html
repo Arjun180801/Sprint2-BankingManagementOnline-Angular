@@ -1,0 +1,53 @@
+<div class="employee-customers">
+  <h2>Customer Management</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>KYC Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of customers">
+        <td>{{ c.id }}</td>
+
+        <!-- Full Name -->
+        <td *ngIf="editingCustomer?.id !== c.id">{{ c.fullName }}</td>
+        <td *ngIf="editingCustomer?.id === c.id">
+          <input [(ngModel)]="editingCustomer.fullName" />
+        </td>
+
+        <!-- Email -->
+        <td *ngIf="editingCustomer?.id !== c.id">{{ c.email }}</td>
+        <td *ngIf="editingCustomer?.id === c.id">
+          <input [(ngModel)]="editingCustomer.email" />
+        </td>
+
+        <!-- KYC Status -->
+        <td *ngIf="editingCustomer?.id !== c.id">{{ c.kycStatus }}</td>
+        <td *ngIf="editingCustomer?.id === c.id">
+          <select [(ngModel)]="editingCustomer.kycStatus">
+            <option value="Pending">Pending</option>
+            <option value="Verified">Verified</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <ng-container *ngIf="editingCustomer?.id !== c.id">
+            <button (click)="editCustomer(c)">Edit</button>
+          </ng-container>
+          <ng-container *ngIf="editingCustomer?.id === c.id">
+            <button (click)="saveCustomer()">Save</button>&nbsp;
+            <button (click)="cancelEdit()">Cancel</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

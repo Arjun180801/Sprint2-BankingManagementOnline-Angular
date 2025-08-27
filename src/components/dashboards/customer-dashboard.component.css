@@ -1,0 +1,239 @@
+
+    .dashboard {
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .dashboard-header {
+      margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+      margin: 0 0 5px 0;
+      color: #1e293b;
+    }
+
+    .dashboard-header p {
+      margin: 0;
+      color: #64748b;
+    }
+
+    .account-summary,
+    .recent-transactions,
+    .quick-actions {
+      margin-bottom: 40px;
+    }
+
+    .account-summary h2,
+    .recent-transactions h2,
+    .quick-actions h2 {
+      margin: 0 0 20px 0;
+      color: #1e293b;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .view-all-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .account-card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      border-left: 4px solid #2563eb;
+    }
+
+    .account-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .account-header h3 {
+      margin: 0;
+      color: #1e293b;
+      font-size: 1.1rem;
+    }
+
+    .account-number {
+      font-family: monospace;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .account-balance {
+      margin-bottom: 15px;
+    }
+
+    .balance-label {
+      display: block;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .balance-amount {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .account-status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-active { background: #d1fae5; color: #059669; }
+    .status-inactive { background: #fee2e2; color: #dc2626; }
+    .status-frozen { background: #fef3c7; color: #d97706; }
+
+    .transactions-list {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .transaction-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 15px;
+    }
+
+    .transaction-item:last-child {
+      border-bottom: none;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .icon-deposit { background: #d1fae5; }
+    .icon-withdrawal { background: #fee2e2; }
+    .icon-transfer { background: #dbeafe; }
+
+    .transaction-details {
+      flex: 1;
+    }
+
+    .transaction-details h4 {
+      margin: 0 0 3px 0;
+      color: #1e293b;
+      font-size: 14px;
+    }
+
+    .transaction-date {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .transaction-amount {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .transaction-amount.deposit { color: #059669; }
+    .transaction-amount.withdrawal { color: #dc2626; }
+    .transaction-amount.transfer { color: #2563eb; }
+
+    .transaction-status {
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-left: 10px;
+    }
+
+    .status-completed { background: #d1fae5; color: #059669; }
+    .status-pending { background: #fef3c7; color: #d97706; }
+    .status-failed { background: #fee2e2; color: #dc2626; }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 20px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1e293b;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .action-btn:hover {
+      background: #f8fafc;
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+
+    .action-icon {
+      font-size: 1.2rem;
+    }
+
+    .no-data {
+      text-align: center;
+      color: #64748b;
+      font-style: italic;
+      padding: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        padding: 15px;
+      }
+
+      .accounts-grid,
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .transaction-amount {
+        align-self: flex-end;
+      }
+    }
+  

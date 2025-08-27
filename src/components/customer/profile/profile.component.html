@@ -1,0 +1,15 @@
+<div class="card">
+  <h2>Profile / Settings</h2>
+  <form *ngIf="profile" (ngSubmit)="save()">
+    <label>Name</label>
+    <input [(ngModel)]="profile.name" name="name" required />
+    <label>Email</label>
+    <input [(ngModel)]="profile.email" type="email" name="email" required />
+    <label>Phone</label>
+    <input [(ngModel)]="profile.phone" name="phone" required />
+    <label>Address</label>
+    <textarea [(ngModel)]="profile.address" name="address"></textarea>
+    <button type="submit" [disabled]="saving">Save</button>
+    <span class="msg">{{message}}</span>
+  </form>
+</div>

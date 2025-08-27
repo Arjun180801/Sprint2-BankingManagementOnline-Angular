@@ -1,0 +1,13 @@
+<div class="card">
+  <h2>Notifications</h2>
+  <div *ngIf="loading">Loading...</div>
+  <ul *ngIf="!loading && items.length">
+    <li *ngFor="let n of items" [class.read]="n.read">
+      <div class="title">{{n.title}}</div>
+      <div class="msg">{{n.message}}</div>
+      <div class="meta">{{n.type}} • {{n.createdAt | date:'medium'}}</div>
+      <button *ngIf="!n.read" (click)="markRead(n.id)">Mark as read</button>
+    </li>
+  </ul>
+  <div *ngIf="!loading && !items.length">No notifications.</div>
+</div>

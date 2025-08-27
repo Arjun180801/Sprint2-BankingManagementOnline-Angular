@@ -1,0 +1,26 @@
+<div class="audit-logs-page">
+  <h2>Audit Logs</h2>
+
+  <table class="audit-table" *ngIf="logs$ | async as logs; else noLogs">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Action</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let log of logs">
+        <td>{{ log.id }}</td>
+        <td>{{ log.user }}</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.timestamp | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noLogs>
+    <p class="empty">No audit logs available.</p>
+  </ng-template>
+</div>
